@@ -47,11 +47,17 @@ parts:
       - crates/prek
     build-packages:
       - cmake
-      - gcc-aarch64-linux-gnu
-      - g++-aarch64-linux-gnu
-      - binutils-riscv64-linux-gnu
-      - gcc-riscv64-linux-gnu
-      - g++-riscv64-linux-gnu
+      - on amd64 to arm64:
+          - gcc-aarch64-linux-gnu
+          - g++-aarch64-linux-gnu
+      - on amd64 to riscv64:
+          - binutils-riscv64-linux-gnu
+          - gcc-riscv64-linux-gnu
+          - g++-riscv64-linux-gnu
+      - on arm64 to riscv64:
+          - binutils-riscv64-linux-gnu
+          - gcc-riscv64-linux-gnu
+          - g++-riscv64-linux-gnu
     build-environment:
       # Cargo's target selection at compile/link time inside the generated
       # step script; expansion happens in-bash so no overrides are needed.
@@ -69,9 +75,12 @@ parts:
         arm64) echo g++ ;; *) echo aarch64-linux-gnu-g++ ;; esac)'
       - AR_aarch64_unknown_linux_gnu: '$(case "$CRAFT_ARCH_BUILD_ON" in
         arm64) echo ar ;; *) echo aarch64-linux-gnu-ar ;; esac)'
-      - CC_riscv64gc_unknown_linux_gnu: riscv64-linux-gnu-gcc
-      - CXX_riscv64gc_unknown_linux_gnu: riscv64-linux-gnu-g++
-      - AR_riscv64gc_unknown_linux_gnu: riscv64-linux-gnu-ar
+      - CC_riscv64gc_unknown_linux_gnu: '$(case "$CRAFT_ARCH_BUILD_ON" in
+        riscv64) echo gcc ;; *) echo riscv64-linux-gnu-gcc ;; esac)'
+      - CXX_riscv64gc_unknown_linux_gnu: '$(case "$CRAFT_ARCH_BUILD_ON" in
+        riscv64) echo g++ ;; *) echo riscv64-linux-gnu-g++ ;; esac)'
+      - AR_riscv64gc_unknown_linux_gnu: '$(case "$CRAFT_ARCH_BUILD_ON" in
+        riscv64) echo ar ;; *) echo riscv64-linux-gnu-ar ;; esac)'
       - CARGO_TARGET_RISCV64GC_UNKNOWN_LINUX_GNU_LINKER: '$(case "$CRAFT_ARCH_BUILD_ON" in
         riscv64) echo gcc ;; *) echo riscv64-linux-gnu-gcc ;; esac)'
     override-pull: |
