@@ -16,6 +16,16 @@
       "depNameTemplate": "j178/prek",
       "datasourceTemplate": "github-releases",
       "versioningTemplate": "semver"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/^sdkcraft\\.yaml$/"],
+      "matchStrings": [
+        "version:\\s*\"(?<currentValue>[0-9.]+)\""
+      ],
+      "depNameTemplate": "j178/prek",
+      "datasourceTemplate": "github-releases",
+      "versioningTemplate": "semver"
     }
   ],
   "packageRules": [
